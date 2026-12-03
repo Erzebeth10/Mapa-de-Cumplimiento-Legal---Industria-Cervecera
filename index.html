@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa de Cumplimiento Legal Ambiental y Proceso Productivo: Industria Cervecera (De la Semilla al Vaso) | UNISON</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Tipografía institucional Arial 12pt (16px) y paleta oficial Universidad de Sonora */
+    :root {
+      --unison-navy: #002B5C;
+      --unison-navy-dark: #001D40;
+      --unison-royal: #005596;
+      --unison-gold: #F2A900;
+      --unison-gold-dark: #D49000;
+      --unison-gold-soft: #FFF8E6;
+      --unison-red: #E31C25;
+      --bg-neutral: #F4F6F9;
+      --text-main: #1F2937;
+    }
+
+    * {
+      font-family: 'Arial', Helvetica, sans-serif !important;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px; /* Base 12pt */
+    }
+
+    body {
+      background-color: var(--bg-neutral);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    /* Estilos de tarjetas estilo pizarra conceptual UNISON */
+    .concept-card {
+      border-radius: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .concept-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -5px rgba(0, 43, 92, 0.14);
+    }
+
+    .stage-pill {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .stage-pill:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -6px rgba(0, 43, 92, 0.18);
+    }
+
+    /* Cinta central institucional UNISON */
+    .unison-ribbon {
+      background: linear-gradient(135deg, #002B5C 0%, #005596 100%);
+      border-bottom: 4px solid #F2A900;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 43, 92, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* Sangría francesa rigurosa para referencias APA 7a edición */
+    .apa-reference {
+      padding-left: 2.25rem;
+      text-indent: -2.25rem;
+      margin-bottom: 0.9rem;
+      line-height: 1.6;
+      color: #1F2937;
+    }
+
+    /* Scrollbar estilizado */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E2E8F0;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #002B5C;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1E5AA8;
+    }
+
+    /* Animaciones suaves */
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Estilos de impresión / exportación PDF */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-section {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 24px;
+      }
+      .concept-card, .stage-pill {
+        box-shadow: none !important;
+        border: 1px solid #94A3B8 !important;
+      }
+      .unison-ribbon {
+        background: #002B5C !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- ENCABEZADO INSTITUCIONAL UNIVERSIDAD DE SONORA (TIPOGRAFÍA OFICIAL)   -->
+  <!-- ===================================================================== -->
+  <header class="bg-[#002B5C] text-white border-b-4 border-[#F2A900] sticky top-0 z-30 shadow-md no-print">
+    <!-- Franja superior sutil en Rojo Escudo oficial -->
+    <div class="h-1 w-full bg-[#E31C25]"></div>
+    <div class="max-w-[1460px] mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        
+        <!-- Identidad Institucional Tipográfica -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="border-l-4 border-[#F2A900] pl-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#F2A900] text-[#002B5C]">
+                Universidad de Sonora • Maestría en Sustentabilidad
+              </span>
+            </div>
+            <h1 class="text-base sm:text-xl font-bold text-white mt-1 leading-snug">
+              Mapa de Cumplimiento Legal Ambiental y Proceso Productivo: Industria Cervecera (De la Semilla al Vaso)
+            </h1>
+          </div>
+        </div>
+
+        <!-- Barra de Navegación de Pestañas + Botón PDF -->
+        <div class="flex flex-wrap items-center gap-2">
+          <nav class="flex flex-wrap bg-[#001D40] p-1 rounded-xl border border-[#005596]" role="tablist">
+            <button onclick="switchTab('mapa')" id="tab-mapa" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#F2A900] text-[#002B5C] shadow-xs transition">
+              1. Mapa Conceptual Panorámico
+            </button>
+            <button onclick="switchTab('flujo')" id="tab-flujo" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition">
+              2. Flujo de Proceso (Entradas/Salidas)
+            </button>
+            <button onclick="switchTab('matriz')" id="tab-matriz" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition">
+              3. Matriz Legal (3 Niveles)
+            </button>
+            <button onclick="switchTab('referencias')" id="tab-referencias" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition">
+              4. Referencias APA 7ª Ed.
+            </button>
+          </nav>
+
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#002B5C] hover:bg-slate-100 border border-[#F2A900] transition shadow-xs" title="Imprimir o guardar documento completo en PDF">
+            <svg class="w-4 h-4 text-[#002B5C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+            </svg>
+            Exportar PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL                                                   -->
+  <!-- ===================================================================== -->
+  <main class="max-w-[1460px] w-full mx-auto px-4 sm:px-6 py-6 flex-grow">
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 1: MAPA CONCEPTUAL PANORÁMICO (ESTILO PIZARRA ACADÉMICA)    -->
+    <!-- =================================================================== -->
+    <section id="view-mapa" class="print-section fade-in space-y-6">
+      
+      <!-- Banner de ayuda interactiva -->
+      <div class="bg-[#FFF8E6] border border-[#F2A900] rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-[#002B5C] no-print">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-3 h-3 rounded-full bg-[#F2A900] shrink-0"></span>
+          <span>
+            <strong>Exploración Interactiva:</strong> Selecciona cualquiera de las <strong>8 etapas de la cadena de valor</strong> (desde la siembra agrícola hasta el consumo en bar) para consultar su ficha técnica, aspectos ambientales y fundamento jurídico en los tres órdenes de gobierno.
+          </span>
+        </div>
+        <button onclick="openConstitutionalModal()" class="text-left sm:text-right font-bold underline text-[#1E5AA8] hover:text-[#002B5C] shrink-0">
+          Fundamento Art. 25, 27, 73 y 115 CPEUM →
+        </button>
+      </div>
+
+      <!-- FILA SUPERIOR: Contexto, Proceso Productivo y Economía Circular -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+        
+        <!-- Tarjeta 1: Contexto y Alcance -->
+        <div class="concept-card bg-white border-t-4 border-[#002B5C] border-x border-b border-slate-200 p-5 flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="inline-block bg-[#002B5C] text-white font-bold text-xs sm:text-sm px-3.5 py-1 rounded-lg mb-3">
+              Contexto y Alcance Jurídico-Territorial
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Evaluar el cumplimiento integral de los requisitos legales ambientales, territoriales, sanitarios y fiscales de una cervecería y su establecimiento de venta final (bar o taproom), identificando los aspectos e impactos ambientales en cada etapa del ciclo productivo.
+            </p>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-slate-200 text-xs font-bold text-[#002B5C]">
+            Enfoque: Concurrencia Federal, Estatal (Sonora) y Municipal (Hermosillo)
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Proceso Productivo -->
+        <div class="concept-card bg-white border-t-4 border-[#F2A900] border-x border-b border-slate-200 p-5 flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="inline-block bg-[#F2A900] text-[#002B5C] font-bold text-xs sm:text-sm px-3.5 py-1 rounded-lg mb-3">
+              Proceso Productivo (De la Semilla al Vaso)
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <strong>Materias primas e insumos:</strong> Cebada maltera, lúpulo, levadura, agua subterránea/potable y energía térmica y eléctrica.
+            </p>
+            <p class="text-sm text-slate-800 leading-relaxed mt-2">
+              <strong>Secuencia operativa:</strong> Siembra y cosecha ➔ Malteado ➔ Molienda y maceración ➔ Cocción y lupulado ➔ Fermentación y maduración ➔ Envasado ➔ Distribución ➔ Venta en bar.
+            </p>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-slate-200 text-xs font-bold text-[#D49000]">
+            Trazabilidad integral: Sector primario, transformación industrial y comercio
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Economía Circular y Sustentabilidad -->
+        <div class="concept-card bg-white border-t-4 border-[#1E5AA8] border-x border-b border-slate-200 p-5 flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="inline-block bg-[#1E5AA8] text-white font-bold text-xs sm:text-sm px-3.5 py-1 rounded-lg mb-3">
+              Economía Circular y Sustentabilidad
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Responde a la necesidad de optimizar recursos hídricos y energéticos en zonas semiáridas (Sonora) y valorizar subproductos agroindustriales:
+            </p>
+            <ul class="text-sm text-slate-800 list-disc pl-5 mt-1.5 space-y-1">
+              <li><strong>Ley General de Economía Circular</strong> y LGPGIR.</li>
+              <li>Minimizar, recuperar, aprovechar y valorizar: bagazo de malta para alimento ganadero, captura de CO₂, reúso de agua de enfriamiento y retorno de barriles/envases.</li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-slate-200 text-xs font-bold text-[#1E5AA8]">
+            Alineación: Agenda 2030 (ODS 6, ODS 12 y ODS 13)
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE CENTRAL: Jerarquía Normativa + Núcleo Central de 8 Etapas + Gestión Ambiental -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        
+        <!-- COLUMNA IZQUIERDA (3 cols): Jerarquía Normativa Kelseniana y Concurrencia -->
+        <div class="xl:col-span-3 concept-card bg-white border border-slate-200 border-l-4 border-l-[#002B5C] p-4 space-y-3 shadow-xs">
+          <div class="bg-[#002B5C] text-white font-bold text-xs sm:text-sm px-3 py-1.5 rounded-lg text-center">
+            Jerarquía Normativa y Concurrencia
+          </div>
+
+          <!-- Constitución Política -->
+          <div class="bg-[#F4F6F9] rounded-xl p-3 border border-slate-200">
+            <h3 class="text-xs font-bold text-[#002B5C]">1. Constitución Política (CPEUM)</h3>
+            <ul class="text-xs text-slate-800 list-disc pl-4 mt-1.5 space-y-1">
+              <li><strong>Art. 25:</strong> Rectoría económica y desarrollo nacional sustentable.</li>
+              <li><strong>Art. 27:</strong> Propiedad originaria de tierras y aguas; modalidades al uso de suelo.</li>
+              <li><strong>Art. 73:</strong> Facultades del Congreso de la Unión:
+                <span class="block text-[11px] text-slate-700 mt-0.5 pl-1 border-l-2 border-[#F2A900]">
+                  • <strong>Fracc. X:</strong> Industria y comercio.<br>
+                  • <strong>Fracc. XVI:</strong> Salubridad general.<br>
+                  • <strong>Fracc. XXIX:</strong> Impuesto especial (IEPS) a cerveza.<br>
+                  • <strong>Fracc. XXIX-C:</strong> Asentamientos humanos.<br>
+                  • <strong>Fracc. XXIX-G:</strong> Protección al ambiente.
+                </span>
+              </li>
+              <li><strong>Art. 115:</strong> Competencia municipal en zonificación, uso de suelo y servicios públicos.</li>
+            </ul>
+          </div>
+
+          <!-- Leyes Federales -->
+          <div class="bg-[#F4F6F9] rounded-xl p-3 border border-slate-200">
+            <h3 class="text-xs font-bold text-[#002B5C]">2. Leyes Federales Aplicables</h3>
+            <ul class="text-xs text-slate-800 list-disc pl-4 mt-1.5 space-y-0.5">
+              <li>LGEEPA (Equilibrio Ecológico)</li>
+              <li>Ley de Aguas Nacionales (LAN)</li>
+              <li>LGPGIR (Gestión Integral de Residuos)</li>
+              <li>Ley General de Salud (LGS)</li>
+              <li>Ley del IEPS y Código Fiscal (CFF)</li>
+              <li>Ley General para el Control del Tabaco</li>
+              <li>Ley de Infraestructura de la Calidad</li>
+            </ul>
+          </div>
+
+          <!-- Normas Oficiales Mexicanas -->
+          <div class="bg-[#F4F6F9] rounded-xl p-3 border border-slate-200">
+            <h3 class="text-xs font-bold text-[#002B5C]">3. Normas Oficiales Mexicanas (NOM)</h3>
+            <ul class="text-xs text-slate-800 list-disc pl-4 mt-1.5 space-y-0.5">
+              <li>NOM-001-SEMARNAT-2021 (Cuerpos nac.)</li>
+              <li>NOM-002-SEMARNAT-1996 (Alcantarillado)</li>
+              <li>NOM-021-SEMARNAT-2000 (Suelos)</li>
+              <li>NOM-043 / 085-SEMARNAT (Emisiones)</li>
+              <li>NOM-081-SEMARNAT-1994 (Ruido)</li>
+              <li>NOM-251-SSA1 / NOM-142-SSA1 (Salud)</li>
+              <li>NOM-199-SCFI-2017 (Especificaciones)</li>
+              <li>NOM-020-STPS / NOM-010-STPS (Seguridad)</li>
+            </ul>
+          </div>
+
+          <!-- Nivel Estatal y Municipal -->
+          <div class="bg-[#FFF8E6] rounded-xl p-3 border border-[#F2A900]">
+            <h3 class="text-xs font-bold text-[#002B5C]">4. Ámbito Estatal (Sonora) y Municipal</h3>
+            <ul class="text-xs text-slate-800 list-disc pl-4 mt-1.5 space-y-1">
+              <li><strong>Sonora:</strong> LEEPAES, Ley Estatal de Alcoholes, Ley de Salud y Protección Civil.</li>
+              <li><strong>Hermosillo:</strong> PMDU, POEL, Reglamento de Ecología, Bando de Policía y Anuencia Municipal.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- COLUMNA CENTRAL (6 cols): Nodo Principal + Las 8 Etapas Clicables -->
+        <div class="xl:col-span-6 space-y-4">
+          
+          <!-- Cinta Principal Institucional UNISON -->
+          <div class="unison-ribbon p-4 sm:p-5 text-center">
+            <h2 class="text-base sm:text-lg font-bold text-white">
+              Mapa de Cumplimiento Legal Ambiental y Operativo (Cervecería y Bar)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-100 mt-1">
+              Articulación de aspectos ambientales, territoriales, sanitarios y comerciales en los 3 niveles de gobierno
+            </p>
+          </div>
+
+          <!-- Sub-nodo conector dorado -->
+          <div class="flex justify-center">
+            <div class="bg-[#F2A900] text-[#002B5C] font-bold text-xs px-4 py-1.5 rounded-full shadow-xs border border-[#D49000]">
+              Etapas del Proceso Productivo y Comercial (Haz clic en cada tarjeta para ver detalle)
+            </div>
+          </div>
+
+          <!-- Grid de las 8 Etapas del Proceso -->
+          <div id="conceptual-stages-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Renderizado dinámicamente mediante JavaScript -->
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA (3 cols): Sistema de Gestión Ambiental (ISO 14001 / PHVA) -->
+        <div class="xl:col-span-3 concept-card bg-white border border-slate-200 border-r-4 border-r-[#F2A900] p-4 space-y-3 shadow-xs">
+          <div class="bg-[#F2A900] text-[#002B5C] font-bold text-xs sm:text-sm px-3 py-1.5 rounded-lg text-center">
+            Sistema de Gestión Ambiental (SGA)
+          </div>
+
+          <div class="bg-[#F4F6F9] rounded-xl p-3 border border-slate-200 space-y-2">
+            <h3 class="text-xs font-bold text-[#002B5C]">Gobernanza y Mejora Continua</h3>
+            <ul class="text-xs text-slate-800 list-disc pl-4 space-y-1">
+              <li><strong>Política ambiental:</strong> Compromiso institucional de prevención de la contaminación y seguridad hídrica.</li>
+              <li><strong>Matriz de requisitos legales:</strong> Identificación y evaluación periódica de cumplimiento normativo.</li>
+              <li><strong>Auditoría ambiental:</strong> Programa Nacional de Auditoría Ambiental (PNAA - PROFEPA) y auditoría estatal (PROAES).</li>
+              <li><strong>Ciclo PHVA (ISO 14001:2015):</strong> Planear – Hacer – Verificar – Actuar aplicado a planta y bar.</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#F4F6F9] rounded-xl p-3 border border-slate-200 space-y-2">
+            <h3 class="text-xs font-bold text-[#002B5C]">Indicadores Clave de Desempeño (KPI)</h3>
+            <ul class="text-xs text-slate-800 list-disc pl-4 space-y-1">
+              <li><strong>Índice de consumo hídrico:</strong> Litros de agua por litro de cerveza envasada (meta sostenible &lt; 3.5 L/L).</li>
+              <li><strong>Valorización de subproductos:</strong> &gt; 95% de bagazo de malta y levadura aprovechados como RME.</li>
+              <li><strong>Cumplimiento de descargas:</strong> Control mensual de DBO₅, DQO, SST y pH (NOM-001 / NOM-002).</li>
+              <li><strong>Control acústico en bar:</strong> Monitoreo perimetral nocturno (&le; 65 dB(A) conforme a NOM-081).</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#002B5C] text-white rounded-xl p-3.5 text-xs border-l-4 border-[#F2A900]">
+            <p class="font-bold text-[#F2A900]">Punto Crítico de Transición Legal:</p>
+            <p class="mt-1 text-slate-100 leading-relaxed">
+              En las etapas industriales (1 a 6) predomina la regulación hídrica, energética y sanitaria federal; en la comercialización final (etapa 8), la viabilidad jurídica depende del <strong>uso de suelo municipal</strong> y la <strong>licencia estatal de alcoholes</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILA INFERIOR: Instrumentos Internacionales, Autoridades y Resultado Esperado -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+        
+        <!-- Instrumentos Internacionales -->
+        <div class="concept-card bg-white border border-slate-200 border-b-4 border-b-[#1E5AA8] p-5 shadow-xs">
+          <div class="inline-block bg-[#1E5AA8] text-white font-bold text-xs sm:text-sm px-3.5 py-1 rounded-lg mb-3">
+            Instrumentos Internacionales Vinculantes
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-800 list-disc pl-5 space-y-1.5">
+            <li><strong>Agenda 2030 (ONU):</strong> ODS 6 (Agua limpia y saneamiento), ODS 8 (Trabajo decente y crecimiento económico), ODS 12 (Producción y consumo responsables) y ODS 13 (Acción por el clima).</li>
+            <li><strong>Acuerdo de París (2015):</strong> Reducción de emisiones de gases de efecto invernadero (GEI) en generación térmica y logística.</li>
+            <li><strong>Convenio sobre la Diversidad Biológica (CDB):</strong> Conservación de suelos agrícolas y agrobiodiversidad.</li>
+          </ul>
+        </div>
+
+        <!-- Autoridades y Trámites -->
+        <div class="concept-card bg-white border border-slate-200 border-b-4 border-b-[#002B5C] p-5 shadow-xs">
+          <div class="inline-block bg-[#002B5C] text-white font-bold text-xs sm:text-sm px-3.5 py-1 rounded-lg mb-3">
+            Autoridades Competentes y Trámites Clave
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-800 list-disc pl-5 space-y-1.5">
+            <li><strong>Federal:</strong> SEMARNAT (MIA / LAU), CONAGUA (Título de concesión y descarga), PROFEPA, COFEPRIS, SADER, SICT y SAT (Padrón IEPS).</li>
+            <li><strong>Estatal (Sonora):</strong> Secretaría de Medio Ambiente (Plan de Manejo RME), Dirección General de Bebidas Alcohólicas (Licencia de Alcoholes), COESPRISSON.</li>
+            <li><strong>Municipal (Hermosillo):</strong> CIDUE (Uso de suelo), Agua de Hermosillo (Factibilidad), Ayuntamiento (Anuencia) y Protección Civil.</li>
+          </ul>
+        </div>
+
+        <!-- Resultado Esperado -->
+        <div class="concept-card bg-white border border-slate-200 border-b-4 border-b-[#F2A900] p-5 flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="inline-block bg-[#F2A900] text-[#002B5C] font-bold text-xs sm:text-sm px-3.5 py-1 rounded-lg mb-3">
+              Resultado Esperado del Cumplimiento
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+              Garantizar la trazabilidad normativa integral desde el cultivo agrícola hasta el consumo final en bar, asegurando certeza jurídica sobre la tenencia y uso del suelo, el aprovechamiento sostenible del agua y la prevención de sanciones administrativas o clausuras.
+            </p>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-slate-200 text-xs font-bold text-[#002B5C]">
+            Certeza jurídica + Licencia social + Sostenibilidad operativa
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 2: FLUJO GENERAL DEL PROCESO (DE LA SEMILLA AL VASO)        -->
+    <!-- =================================================================== -->
+    <section id="view-flujo" class="hidden print-section fade-in space-y-6">
+      
+      <!-- Encabezado y controles de vista del diagrama -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#FFF8E6] text-[#002B5C] border border-[#F2A900] mb-1">
+              Ingeniería de Proceso y Análisis de Ciclo de Vida (ACV)
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-[#002B5C]">
+              Flujo General del Proceso (De la Semilla al Vaso): Balance de Entradas, Salidas y Control Legal
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Representación secuencial de las 8 etapas productivas y comerciales con sus vectores de entrada, transformación fisicoquímica/biológica, salidas ambientales y puntos críticos de control legal.
+            </p>
+          </div>
+
+          <!-- Selector de modo de visualización -->
+          <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+            <button onclick="setFlowMode('detailed')" id="btn-flow-detailed" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white shadow-xs transition">
+              Modo Detallado (Entradas/Salidas)
+            </button>
+            <button onclick="setFlowMode('compact')" id="btn-flow-compact" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Modo Cadena de Valor Compacta
+            </button>
+          </div>
+        </div>
+
+        <!-- Resumen de Balance de Masa y Energía Conceptual -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4">
+          <div class="bg-[#F4F6F9] border border-slate-200 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-[#002B5C]">Balance Hídrico Referencial</div>
+            <div class="text-base font-bold text-[#1E5AA8] mt-1">3.5 – 6.0 L agua / L cerveza</div>
+            <p class="text-xs text-slate-600 mt-1">Incluye agua de maceración, lavado CIP, pasteurización y servicios (regulado por LAN y NOM-001/002).</p>
+          </div>
+          <div class="bg-[#F4F6F9] border border-slate-200 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-[#002B5C]">Principal Subproducto Sólido</div>
+            <div class="text-base font-bold text-[#D49000] mt-1">~20 kg bagazo / 100 L</div>
+            <p class="text-xs text-slate-600 mt-1">Residuo de Manejo Especial (LGPGIR) valorizado como forraje pecuario mediante Plan de Manejo Estatal.</p>
+          </div>
+          <div class="bg-[#F4F6F9] border border-slate-200 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-[#002B5C]">Carga Orgánica en Efluentes</div>
+            <div class="text-base font-bold text-[#002B5C] mt-1">DBO₅: 1,200 – 3,500 mg/L</div>
+            <p class="text-xs text-slate-600 mt-1">Requiere planta de tratamiento (PTAR) o neutralización de pH antes de descarga al drenaje municipal.</p>
+          </div>
+          <div class="bg-[#FFF8E6] border border-[#F2A900] rounded-xl p-3.5">
+            <div class="text-xs font-bold text-[#002B5C]">Emisión Biogénica de CO₂</div>
+            <div class="text-base font-bold text-[#002B5C] mt-1">~3.5 – 4.0 kg CO₂ / 100 L</div>
+            <p class="text-xs text-slate-600 mt-1">Generado durante fermentación; susceptible de captura y purificación para carbonatación interna.</p>
+          </div>
+        </div>
+
+        <!-- Contenedor del Diagrama de Flujo -->
+        <div id="flow-diagram-container" class="mt-6 space-y-5">
+          <!-- Renderizado dinámico mediante JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 3: MAPA DE PROCESO DETALLADO POR ETAPA Y NIVEL LEGISLATIVO  -->
+    <!-- =================================================================== -->
+    <section id="view-matriz" class="hidden print-section fade-in space-y-5">
+      
+      <!-- Panel de Filtros Avanzados -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs no-print">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+          <div>
+            <h2 class="text-lg font-bold text-[#002B5C]">
+              Matriz Normativa Detallada por Etapa y Orden de Gobierno (México / Sonora / Hermosillo)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Filtra por etapa del proceso, nivel de gobierno, componente ambiental/regulatorio o busca cualquier norma NOM o artículo constitucional.
+            </p>
+          </div>
+          <span id="matrix-counter" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#FFF8E6] text-[#002B5C] border border-[#F2A900] shrink-0">
+            Mostrando 8 de 8 etapas
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+          <!-- Buscador textual -->
+          <div class="md:col-span-4">
+            <label for="search-input" class="block text-xs font-bold text-[#002B5C] mb-1">
+              Búsqueda por norma, artículo, residuo o autoridad
+            </label>
+            <div class="relative">
+              <input
+                type="text"
+                id="search-input"
+                oninput="filterMatrix()"
+                placeholder="Ej. Art. 73, NOM-001, bagazo, CONAGUA, alcoholes..."
+                class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#002B5C] focus:border-[#002B5C]"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Filtro por Etapa -->
+          <div class="md:col-span-3">
+            <label for="stage-filter" class="block text-xs font-bold text-[#002B5C] mb-1">
+              Etapa del proceso
+            </label>
+            <select
+              id="stage-filter"
+              onchange="filterMatrix()"
+              class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#002B5C]"
+            >
+              <option value="all">Todas las etapas (1 a 8)</option>
+              <option value="1">1. Siembra y cosecha</option>
+              <option value="2">2. Malteado</option>
+              <option value="3">3. Molienda y maceración</option>
+              <option value="4">4. Cocción y lupulado</option>
+              <option value="5">5. Fermentación y maduración</option>
+              <option value="6">6. Envasado y etiquetado</option>
+              <option value="7">7. Distribución y logística</option>
+              <option value="8">8. Venta final y consumo en bar</option>
+            </select>
+          </div>
+
+          <!-- Filtro por Aspecto Temático -->
+          <div class="md:col-span-3">
+            <label for="aspect-filter" class="block text-xs font-bold text-[#002B5C] mb-1">
+              Componente regulatorio
+            </label>
+            <select
+              id="aspect-filter"
+              onchange="filterMatrix()"
+              class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#002B5C]"
+            >
+              <option value="all">Todos los componentes</option>
+              <option value="suelo">Suelo y Ordenamiento Territorial</option>
+              <option value="agua">Agua y Descargas Residuales</option>
+              <option value="aire">Aire, Energía y Ruido</option>
+              <option value="residuos">Residuos y Economía Circular</option>
+              <option value="salud">Salud, Inocuidad, Fiscal y Comercial</option>
+            </select>
+          </div>
+
+          <!-- Filtro por Nivel de Legislación -->
+          <div class="md:col-span-2">
+            <label for="level-filter" class="block text-xs font-bold text-[#002B5C] mb-1">
+              Orden de gobierno
+            </label>
+            <select
+              id="level-filter"
+              onchange="filterMatrix()"
+              class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#002B5C]"
+            >
+              <option value="all">Los 3 niveles</option>
+              <option value="federal">Solo Federal</option>
+              <option value="estatal">Solo Estatal</option>
+              <option value="municipal">Solo Municipal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-3 flex justify-end">
+          <button onclick="resetFilters()" class="text-xs font-bold text-[#1E5AA8] hover:text-[#002B5C] underline">
+            Restablecer todos los filtros
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabla Detallada de 3 Niveles Legislativos -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-white text-xs sm:text-sm">
+                <th class="p-4 font-bold w-1/5 bg-[#001D40] border-r border-slate-700">
+                  Etapa del Proceso y Actividades Clave
+                </th>
+                <th id="th-federal" class="p-4 font-bold w-[27%] bg-[#002B5C] border-r border-slate-700">
+                  Legislación Federal (Estados Unidos Mexicanos)
+                </th>
+                <th id="th-estatal" class="p-4 font-bold w-[27%] bg-[#1E5AA8] border-r border-slate-700">
+                  Legislación Estatal (Estado de Sonora)
+                </th>
+                <th id="th-municipal" class="p-4 font-bold w-[26%] bg-[#D49000] text-[#002B5C]">
+                  Legislación Municipal (Hermosillo, Sonora)
+                </th>
+              </tr>
+            </thead>
+            <tbody id="matrix-table-body" class="divide-y divide-slate-200 text-xs sm:text-sm align-top">
+              <!-- Renderizado dinámico mediante JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 4: REFERENCIAS BIBLIOGRÁFICAS Y NORMATIVAS (APA 7ª EDICIÓN)  -->
+    <!-- =================================================================== -->
+    <section id="view-referencias" class="hidden print-section fade-in space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#002B5C] pb-4 mb-6">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#002B5C] text-white mb-1">
+              Sustento Jurídico y Académico
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-[#002B5C]">
+              Referencias Bibliográficas y Normativas (Formato APA 7ª Edición)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Ordenamiento constitucional, legislación ambiental, sanitaria, fiscal, reglamentación municipal y literatura científica sobre sustentabilidad cervecera.
+            </p>
+          </div>
+
+          <button onclick="copyApaReferences()" id="btn-copy-apa" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F2A900] text-[#002B5C] hover:bg-[#D49000] transition shadow-xs no-print shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+            </svg>
+            Copiar referencias APA
+          </button>
+        </div>
+
+        <!-- Notificación de copiado -->
+        <div id="copy-feedback" class="hidden mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold">
+          Referencias copiadas al portapapeles en formato APA 7ª edición.
+        </div>
+
+        <!-- Listado Alfabético con Sangría Francesa -->
+        <div id="apa-references-list" class="text-sm text-slate-800 space-y-1">
+          
+          <p class="apa-reference">
+            Ayuntamiento de Hermosillo. (2014). <em>Programa Municipal de Desarrollo Urbano de Hermosillo (PMDU)</em>. Boletín Oficial del Gobierno del Estado de Sonora. https://www.hermosillo.gob.mx/
+          </p>
+
+          <p class="apa-reference">
+            Ayuntamiento de Hermosillo. (2021). <em>Bando de Policía y Gobierno del Municipio de Hermosillo</em>. Boletín Oficial del Gobierno del Estado de Sonora. https://www.hermosillo.gob.mx/
+          </p>
+
+          <p class="apa-reference">
+            Ayuntamiento de Hermosillo. (2022). <em>Reglamento de Ecología y Protección al Ambiente para el Municipio de Hermosillo</em>. Boletín Oficial del Gobierno del Estado de Sonora. https://www.hermosillo.gob.mx/
+          </p>
+
+          <p class="apa-reference">
+            Cámara de Diputados del H. Congreso de la Unión. (1917). <em>Constitución Política de los Estados Unidos Mexicanos</em> (Última reforma publicada en el Diario Oficial de la Federación). https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf
+          </p>
+
+          <p class="apa-reference">
+            Cámara de Diputados del H. Congreso de la Unión. (1984). <em>Ley General de Salud</em> (Última reforma publicada en el Diario Oficial de la Federación). https://www.diputados.gob.mx/LeyesBiblio/pdf/LGS.pdf
+          </p>
+
+          <p class="apa-reference">
+            Cámara de Diputados del H. Congreso de la Unión. (1988). <em>Ley General del Equilibrio Ecológico y la Protección al Ambiente (LGEEPA)</em> (Última reforma publicada en el Diario Oficial de la Federación). https://www.diputados.gob.mx/LeyesBiblio/pdf/LGEEPA.pdf
+          </p>
+
+          <p class="apa-reference">
+            Cámara de Diputados del H. Congreso de la Unión. (1992). <em>Ley de Aguas Nacionales (LAN)</em> (Última reforma publicada en el Diario Oficial de la Federación). https://www.diputados.gob.mx/LeyesBiblio/pdf/LAN.pdf
+          </p>
+
+          <p class="apa-reference">
+            Cámara de Diputados del H. Congreso de la Unión. (1980). <em>Ley del Impuesto Especial sobre Producción y Servicios (LIEPS)</em> (Última reforma publicada en el Diario Oficial de la Federación). https://www.diputados.gob.mx/LeyesBiblio/pdf/LIEPS.pdf
+          </p>
+
+          <p class="apa-reference">
+            Cámara de Diputados del H. Congreso de la Unión. (2003). <em>Ley General para la Prevención y Gestión Integral de los Residuos (LGPGIR)</em> (Última reforma publicada en el Diario Oficial de la Federación). https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPGIR.pdf
+          </p>
+
+          <p class="apa-reference">
+            Cámara de Diputados del H. Congreso de la Unión. (2008). <em>Ley General para el Control del Tabaco</em> (Última reforma publicada en el Diario Oficial de la Federación). https://www.diputados.gob.mx/LeyesBiblio/pdf/LGCT.pdf
+          </p>
+
+          <p class="apa-reference">
+            Congreso del Estado de Sonora. (2000). <em>Ley del Equilibrio Ecológico y Protección al Ambiente del Estado de Sonora (LEEPAES)</em>. Boletín Oficial del Gobierno del Estado de Sonora. http://www.congresoson.gob.mx/
+          </p>
+
+          <p class="apa-reference">
+            Congreso del Estado de Sonora. (2009). <em>Ley que Regula la Operación y Funcionamiento de Establecimientos destinados a la Fabricación, Envasado, Distribución, Guarda, Transportación, Venta y Consumo de Bebidas con Contenido Alcohólico en el Estado de Sonora</em>. Boletín Oficial del Gobierno del Estado de Sonora. http://www.congresoson.gob.mx/
+          </p>
+
+          <p class="apa-reference">
+            Olajire, A. A. (2020). The brewing industry and environmental challenges. <em>Journal of Cleaner Production</em>, <em>256</em>, 102817. https://doi.org/10.1016/j.jclepro.2012.03.003
+          </p>
+
+          <p class="apa-reference">
+            Organización de las Naciones Unidas [ONU]. (2015). <em>Transformar nuestro mundo: La Agenda 2030 para el Desarrollo Sostenible</em> (Resolución A/RES/70/1). Asamblea General de las Naciones Unidas. https://sdgs.un.org/2030agenda
+          </p>
+
+          <p class="apa-reference">
+            Secretaría de Economía [SE]. (2017). <em>Norma Oficial Mexicana NOM-199-SCFI-2017, Bebidas alcohólicas-Denominación, especificaciones fisicoquímicas, información comercial y métodos de prueba</em>. Diario Oficial de la Federación.
+          </p>
+
+          <p class="apa-reference">
+            Secretaría de Medio Ambiente y Recursos Naturales [SEMARNAT]. (1993). <em>Norma Oficial Mexicana NOM-043-SEMARNAT-1993, Que establece los niveles máximos permisibles de emisión a la atmósfera de partículas sólidas provenientes de fuentes fijas</em>. Diario Oficial de la Federación.
+          </p>
+
+          <p class="apa-reference">
+            Secretaría de Medio Ambiente y Recursos Naturales [SEMARNAT]. (1994). <em>Norma Oficial Mexicana NOM-081-SEMARNAT-1994, Que establece los límites máximos permisibles de emisión de ruido de las fuentes fijas y su método de medición</em>. Diario Oficial de la Federación.
+          </p>
+
+          <p class="apa-reference">
+            Secretaría de Medio Ambiente y Recursos Naturales [SEMARNAT]. (1996). <em>Norma Oficial Mexicana NOM-002-SEMARNAT-1996, Que establece los límites máximos permisibles de contaminantes en las descargas de aguas residuales a los sistemas de alcantarillado urbano o municipal</em>. Diario Oficial de la Federación.
+          </p>
+
+          <p class="apa-reference">
+            Secretaría de Medio Ambiente y Recursos Naturales [SEMARNAT]. (2000). <em>Norma Oficial Mexicana NOM-021-SEMARNAT-2000, Que establece las especificaciones de fertilidad, salinidad y clasificación de suelos. Estudios, muestreo y análisis</em>. Diario Oficial de la Federación.
+          </p>
+
+          <p class="apa-reference">
+            Secretaría de Medio Ambiente y Recursos Naturales [SEMARNAT]. (2021). <em>Norma Oficial Mexicana NOM-001-SEMARNAT-2021, Que establece los límites permisibles de contaminantes en las descargas de aguas residuales en cuerpos receptores propiedad de la Nación</em>. Diario Oficial de la Federación.
+          </p>
+
+          <p class="apa-reference">
+            Secretaría de Salud [SSA]. (2009). <em>Norma Oficial Mexicana NOM-251-SSA1-2009, Prácticas de higiene para el proceso de alimentos, bebidas o suplementos alimenticios</em>. Diario Oficial de la Federación.
+          </p>
+
+          <p class="apa-reference">
+            Secretaría de Salud [SSA]. (2014). <em>Norma Oficial Mexicana NOM-142-SSA1/SCFI-2014, Bebidas alcohólicas. Especificaciones sanitarias. Etiquetado sanitario y comercial</em>. Diario Oficial de la Federación.
+          </p>
+
+          <p class="apa-reference">
+            Secretaría del Trabajo y Previsión Social [STPS]. (2011). <em>Norma Oficial Mexicana NOM-020-STPS-2011, Recipientes sujetos a presión, recipientes criogénicos y generadores de vapor o calderas - Funcionamiento - Condiciones de Seguridad</em>. Diario Oficial de la Federación.
+          </p>
+
+          <p class="apa-reference">
+            Secretaría del Trabajo y Previsión Social [STPS]. (2014). <em>Norma Oficial Mexicana NOM-010-STPS-2014, Agentes químicos contaminantes del ambiente laboral-Reconocimiento, evaluación y control</em>. Diario Oficial de la Federación.
+          </p>
+
+          <p class="apa-reference">
+            United Nations Environment Programme [UNEP] & United Nations Industrial Development Organization [UNIDO]. (2018). <em>Resource efficient and cleaner production (RECP) in the brewing sector: Technical guidelines</em>. UNEP Publications.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE FICHA TÉCNICA DETALLADA (POR ETAPA O ARTÍCULOS CPEUM)        -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-t-4 border-[#F2A900] p-5 sm:p-6 fade-in">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3">
+        <div>
+          <span id="modal-badge" class="inline-block px-3 py-0.5 rounded-md text-xs font-bold bg-[#002B5C] text-white mb-1">
+            Ficha Técnica y Normativa
+          </span>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-[#002B5C]">
+            Título de la Etapa
+          </h3>
+        </div>
+        <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-500 hover:text-[#002B5C] hover:bg-slate-100 transition" aria-label="Cerrar ventana">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-body" class="mt-4 space-y-4 text-xs sm:text-sm text-slate-800">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <div class="mt-6 pt-3 border-t border-slate-200 flex justify-end">
+        <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-[#002B5C] text-white text-xs sm:text-sm font-bold hover:bg-[#1E5AA8] transition">
+          Cerrar ficha técnica
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PIE DE PÁGINA INSTITUCIONAL CON AUTORÍA EXPLÍCITA                    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#002B5C] text-white border-t-4 border-[#F2A900] mt-12">
+    <div class="max-w-[1460px] mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-center md:text-left border-l-4 border-[#E31C25] pl-3">
+        <p class="text-sm sm:text-base font-bold text-[#F2A900]">
+          Realizado por: Naemah Erzebeth Pérez Torres
+        </p>
+        <p class="text-xs sm:text-sm text-slate-200 mt-0.5">
+          Maestría en Sustentabilidad — Universidad de Sonora (UNISON) | Hermosillo, Sonora, México
+        </p>
+      </div>
+      <div class="text-center md:text-right text-xs text-slate-300">
+        <p>Entrega Final • Legislación Ambiental</p>
+        <p class="mt-0.5">Cadena de Valor Cervecera: De la Siembra Agrícola al Punto de Consumo</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- DATOS ESTRUCTURADOS Y LÓGICA INTERACTIVA DE LA APLICACIÓN             -->
+  <!-- ===================================================================== -->
+  <script>
+    // Datos completos de las 8 etapas del proceso cervecero (De la Semilla al Vaso)
+    const processStages = [
+      {
+        id: 1,
+        name: "1. Siembra y Cosecha",
+        subtitle: "Cultivo de cebada maltera, lúpulo y extracción hídrica",
+        aspectsTags: ["suelo", "agua", "residuos"],
+        cardStyle: "bg-white border-slate-200 border-t-4 border-t-[#002B5C]",
+        badgeStyle: "bg-[#002B5C] text-white",
+        activities: "Preparación de tierras agrícolas, labranza, fertilización, riego tecnificado o por gravedad, control fitosanitario de plagas, cosecha mecanizada y acopio de grano.",
+        environmentalAspects: "Consumo intensivo de agua subterránea/superficial; aplicación de agroquímicos y fertilizantes; generación de envases vacíos de plaguicidas; alteración de fertilidad y salinidad del suelo.",
+        inputs: [
+          "Semilla certificada de cebada maltera y rizomas de lúpulo",
+          "Agua de riego agrícola (pozos profundos o distritos de riego)",
+          "Fertilizantes nitrogenados, herbicidas y plaguicidas autorizados",
+          "Combustible diésel para tractores y maquinaria cosechadora"
+        ],
+        transformation: "Desarrollo fenológico del cultivo agrícola, acumulación de almidón en el grano de cebada y síntesis de resinas y aceites esenciales en la flor del lúpulo.",
+        outputs: [
+          "Cebada maltera limpia y flor de lúpulo cosechada",
+          "Envases vacíos de agroquímicos (requieren técnica de triple lavado)",
+          "Escorrentías agrícolas con nitratos y fosfatos",
+          "Emisiones difusas de partículas y gases de combustión"
+        ],
+        criticalLegalPoint: "Título de concesión de aguas nacionales (CONAGUA) y cumplimiento del ordenamiento ecológico para evitar cambios ilícitos de uso de suelo.",
+        federal: [
+          "<strong>CPEUM (Arts. 27 y 73 Fracc. XXIX-C y XXIX-G):</strong> Propiedad originaria de tierras y aguas; facultades concurrentes en materia ambiental y ordenamiento territorial.",
+          "<strong>Ley de Aguas Nacionales (LAN):</strong> Títulos de concesión para extracción y aprovechamiento de aguas nacionales en riego agrícola (CONAGUA).",
+          "<strong>LGEEPA y LGPGIR:</strong> Prevención de contaminación del suelo y manejo obligatorio de envases vacíos de plaguicidas (triple lavado y centros de acopio).",
+          "<strong>NOM-021-SEMARNAT-2000:</strong> Especificaciones de fertilidad, salinidad y clasificación de suelos agrícolas.",
+          "<strong>Ley Federal de Sanidad Vegetal:</strong> Bitácoras fitosanitarias, insumos PLAFEST y movilización regulada (SADER / SENASICA)."
+        ],
+        estatal: [
+          "<strong>Ley de Desarrollo Rural Sustentable del Estado de Sonora:</strong> Fomento a cadenas agroindustriales y sanidad vegetal estatal.",
+          "<strong>Ley del Equilibrio Ecológico y Protección al Ambiente del Estado de Sonora (LEEPAES):</strong> Prevención de erosión de suelos y regulación de quemas agrícolas.",
+          "<strong>Juntas Locales de Sanidad Vegetal:</strong> Permisos estatales de siembra y control fitosanitario."
+        ],
+        municipal: [
+          "<strong>Programa Municipal de Desarrollo Urbano (PMDU) de Hermosillo y POEL:</strong> Zonificación de suelo agrícola vs. suelo urbano.",
+          "<strong>Reglamento Municipal de Tránsito y Caminos Rurales:</strong> Circulación y paso de maquinaria agrícola pesada."
+        ]
+      },
+      {
+        id: 2,
+        name: "2. Malteado",
+        subtitle: "Limpieza, remojo, germinación y horneado del grano",
+        aspectsTags: ["suelo", "agua", "aire", "salud"],
+        cardStyle: "bg-white border-slate-200 border-t-4 border-t-[#1E5AA8]",
+        badgeStyle: "bg-[#1E5AA8] text-white",
+        activities: "Recepción y cribado de cebada, remojo en agua aireada, germinación controlada para activar enzimas (amilasas), secado y tostado en hornos (kilning) y desgerminado.",
+        environmentalAspects: "Emisiones a la atmósfera por combustión en hornos y partículas sólidas (polvo de grano); descarga de aguas de remojo con alta DBO; riesgo de deflagración por polvos orgánicos.",
+        inputs: [
+          "Cebada cruda seleccionada",
+          "Agua potable o de proceso para tanques de remojo",
+          "Gas natural o Gas LP para hornos de secado y tostado",
+          "Energía eléctrica para ventilación, cribado y transporte neumático"
+        ],
+        transformation: "Modificación enzimática del endospermo del grano (desdoblamiento de matriz proteica) y desarrollo de perfil sensorial mediante tostado.",
+        outputs: [
+          "Malta base (Pilsner/Pale) y maltas especiales tostadas",
+          "Raicilla de malta (subproducto proteico valorizado para ganado)",
+          "Aguas residuales de remojo con carga orgánica biodegradable",
+          "Emisiones de CO₂, NOx y partículas suspendidas (PM₁₀ / PM₂.₅)"
+        ],
+        criticalLegalPoint: "Licencia de Uso de Suelo Industrial (CIDUE) y control de emisiones de partículas en hornos de secado (NOM-043-SEMARNAT-1993).",
+        federal: [
+          "<strong>NOM-251-SSA1-2009:</strong> Prácticas de higiene para el proceso de alimentos, bebidas o suplementos alimenticios.",
+          "<strong>LGEEPA y Reglamento en Materia de Prevención y Control de la Contaminación de la Atmósfera:</strong> Control de fuentes fijas.",
+          "<strong>NOM-043-SEMARNAT-1993:</strong> Límites máximos permisibles de emisión a la atmósfera de partículas sólidas provenientes de fuentes fijas.",
+          "<strong>NOM-085-SEMARNAT-2011:</strong> Niveles máximos permisibles de emisión de equipos de combustión de calentamiento indirecto."
+        ],
+        estatal: [
+          "<strong>Licencia Ambiental Integral (LAI) / Cédula de Operación Anual (COA) Estatal:</strong> Regulación de fuentes fijas de jurisdicción estatal ante la Secretaría de Medio Ambiente.",
+          "<strong>Ley de Protección Civil del Estado de Sonora:</strong> Programa Interno de Protección Civil (prevención de incendios/explosiones por polvo de cereal)."
+        ],
+        municipal: [
+          "<strong>Licencia de Uso de Suelo Industrial y Licencia de Construcción:</strong> Expedidas por CIDUE Hermosillo conforme a compatibilidad industrial.",
+          "<strong>Factibilidad de Agua Potable y Drenaje:</strong> Emitida por el organismo operador municipal (Agua de Hermosillo).",
+          "<strong>Dictamen de Protección Civil Municipal:</strong> Validación de sistemas contra incendio."
+        ]
+      },
+      {
+        id: 3,
+        name: "3. Molienda y Maceración",
+        subtitle: "Trituración de malta, extracción de azúcares y separación de bagazo",
+        aspectsTags: ["agua", "residuos"],
+        cardStyle: "bg-white border-slate-200 border-t-4 border-t-[#F2A900]",
+        badgeStyle: "bg-[#F2A900] text-[#002B5C]",
+        activities: "Molienda respetando la integridad de la cascarilla, mezcla con agua caliente en cuba de maceración (pH y temperatura controlados), recirculación (vorlauf) y lavado del grano (sparging).",
+        environmentalAspects: "Generación masiva de bagazo húmedo de malta (~20 kg por cada 100 L de cerveza); consumo hídrico y térmico; efluentes de lavado con alta Demanda Bioquímica de Oxígeno (DBO₅).",
+        inputs: [
+          "Malta molida y adjuntos cerveceros",
+          "Agua tratada con perfil iónico ajustado",
+          "Energía térmica (vapor o agua caliente a 65–78 °C)",
+          "Ácidos/sales grado alimenticio e insumos de limpieza CIP"
+        ],
+        transformation: "Hidrólisis enzimática del almidón en azúcares fermentables (maltosa, glucosa, maltotriosa) y dextrinas no fermentables.",
+        outputs: [
+          "Mosto dulce filtrado listo para cocción",
+          "Bagazo húmedo de malta (Residuo de Manejo Especial - RME)",
+          "Aguas residuales de limpieza CIP (sosa cáustica / ácido peracético)",
+          "Polvo fino de cascarilla en área de molino"
+        ],
+        criticalLegalPoint: "Autorización de Plan de Manejo de Residuos de Manejo Especial (bagazo) y cumplimiento de descarga al alcantarillado (NOM-002-SEMARNAT-1996).",
+        federal: [
+          "<strong>Ley de Aguas Nacionales (LAN):</strong> Control de volúmenes de extracción y aprovechamiento hídrico.",
+          "<strong>NOM-001-SEMARNAT-2021:</strong> Límites permisibles de contaminantes en descargas de aguas residuales en cuerpos receptores propiedad de la Nación.",
+          "<strong>LGPGIR (Art. 19):</strong> Clasificación del bagazo de malta como Residuo de Manejo Especial (RME) susceptible de valorización agropecuaria."
+        ],
+        estatal: [
+          "<strong>Autorización de Planes de Manejo de Residuos de Manejo Especial (RME):</strong> Registro ante la autoridad ambiental estatal de Sonora para entrega de bagazo a ganaderos.",
+          "<strong>Ley de Agua del Estado de Sonora:</strong> Normativa estatal de saneamiento y reúso de aguas tratadas."
+        ],
+        municipal: [
+          "<strong>NOM-002-SEMARNAT-1996:</strong> Límites máximos permisibles de contaminantes en descargas de aguas residuales a sistemas de alcantarillado urbano (supervisado por Agua de Hermosillo).",
+          "<strong>Reglamento Municipal de Limpia y Ecología:</strong> Recolección de residuos sólidos urbanos (RSU) no valorizables y control de olores."
+        ]
+      },
+      {
+        id: 4,
+        name: "4. Cocción y Lupulado",
+        subtitle: "Ebullición del mosto, adición de lúpulo y enfriamiento rápido",
+        aspectsTags: ["aire", "agua", "residuos"],
+        cardStyle: "bg-white border-slate-200 border-t-4 border-t-[#002B5C]",
+        badgeStyle: "bg-[#002B5C] text-white",
+        activities: "Hervido vigoroso del mosto (60–90 min), adición escalonada de lúpulo, centrifugado en whirlpool para separar trub caliente y enfriamiento rápido mediante intercambiador de placas.",
+        environmentalAspects: "Consumo intenso de combustible en calderas; emisiones de gases de combustión y vapores; generación de trub proteico; emisión de ruido de fuentes fijas.",
+        inputs: [
+          "Mosto dulce clarificado",
+          "Lúpulo en pellet o flor (amargor y aroma)",
+          "Vapor de caldera (Gas LP o Gas Natural)",
+          "Agua helada / glicol en intercambiador de calor"
+        ],
+        transformation: "Esterilización térmica del mosto, coagulación de proteínas, volatilización de sulfuro de dimetilo (DMS) e isomerización de alfa-ácidos del lúpulo.",
+        outputs: [
+          "Mosto lupulado frío y estéril",
+          "Trub caliente (sedimento proteico valorizable junto con bagazo)",
+          "Gases de combustión de caldera (CO₂, NOx, CO)",
+          "Agua caliente recuperada del enfriamiento (reúso en siguiente lote)"
+        ],
+        criticalLegalPoint: "Certificación de seguridad de calderas y recipientes sujetos a presión (NOM-020-STPS-2011) y límites máximos de ruido (NOM-081-SEMARNAT-1994).",
+        federal: [
+          "<strong>Ley de Infraestructura de la Calidad:</strong> Evaluación de la conformidad en equipos térmicos y de presión.",
+          "<strong>NOM-020-STPS-2011:</strong> Recipientes sujetos a presión, recipientes criogénicos y generadores de vapor o calderas (funcionamiento y condiciones de seguridad).",
+          "<strong>NOM-081-SEMARNAT-1994:</strong> Límites máximos permisibles de emisión de ruido de fuentes fijas (68 dB diurno / 65 dB nocturno)."
+        ],
+        estatal: [
+          "<strong>Normativa Estatal de Emisiones a la Atmósfera:</strong> Control de vapores y emisiones de calderas que no sean de competencia federal.",
+          "<strong>Leyes Estatales de Salud Ocupacional y Seguridad:</strong> Inspecciones coordinadas de seguridad laboral."
+        ],
+        municipal: [
+          "<strong>Reglamento de Ecología y Protección Ambiental de Hermosillo:</strong> Control de emisiones de ruido y olores hacia zonas colindantes.",
+          "<strong>Dictamen Municipal de Protección Civil:</strong> Aprobación de instalaciones de aprovechamiento de Gas LP o Gas Natural."
+        ]
+      },
+      {
+        id: 5,
+        name: "5. Fermentación y Maduración",
+        subtitle: "Inoculación de levadura, biotransformación y filtración",
+        aspectsTags: ["salud", "aire", "residuos"],
+        cardStyle: "bg-white border-slate-200 border-t-4 border-t-[#1E5AA8]",
+        badgeStyle: "bg-[#1E5AA8] text-white",
+        activities: "Oxigenación del mosto frío, inoculación de levadura (Saccharomyces), fermentación en tanques unitank, maduración en frío (lagering), purga de levadura y filtración/clarificación.",
+        environmentalAspects: "Emisión biogénica de CO₂; riesgo laboral de desplazamiento de oxígeno por CO₂ en cavas cerradas; uso de gases refrigerantes; biomasa de levadura residual de alta carga orgánica.",
+        inputs: [
+          "Mosto frío aireado",
+          "Levadura cervecera (Ale o Lager)",
+          "Energía eléctrica para sistema de enfriamiento con glicol/amoníaco",
+          "CO₂ grado alimenticio para carbonatación y barridos isobáricos"
+        ],
+        transformation: "Metabolismo anaerobio de azúcares en etanol, dióxido de carbono y compuestos aromáticos secundarios (ésteres y alcoholes superiores).",
+        outputs: [
+          "Cerveza brillante madura y carbonatada",
+          "Biomasa de levadura residual (alta DBO; aprovechamiento pecuario/composta)",
+          "Gas CO₂ liberado o capturado para reutilización",
+          "Aguas de lavado y sanitización de tanques fermentadores"
+        ],
+        criticalLegalPoint: "Control sanitario estricto (COFEPRIS / COESPRISSON), especificaciones fisicoquímicas (NOM-199-SCFI-2017) y monitoreo laboral de CO₂ (NOM-010-STPS-2014).",
+        federal: [
+          "<strong>Ley General de Salud (LGS):</strong> Control sanitario de procesos fermentativos y establecimientos productores (COFEPRIS).",
+          "<strong>NOM-199-SCFI-2017:</strong> Bebidas alcohólicas – Denominación, especificaciones fisicoquímicas, información comercial y métodos de prueba.",
+          "<strong>NOM-010-STPS-2014:</strong> Agentes químicos contaminantes del ambiente laboral (monitoreo de concentración de CO₂ en áreas cerradas)."
+        ],
+        estatal: [
+          "<strong>Ley de Salud del Estado de Sonora y Regulación Sanitaria Estatal (COESPRISSON):</strong> Verificación de inocuidad en planta y control de fauna nociva."
+        ],
+        municipal: [
+          "<strong>Reglamentos Municipales de Protección Civil:</strong> Manejo y almacenamiento seguro de gases comprimidos (CO₂ y refrigerantes como amoníaco o glicol), señalética y rutas de evacuación."
+        ]
+      },
+      {
+        id: 6,
+        name: "6. Envasado y Etiquetado",
+        subtitle: "Llenado en botella, lata o barril, pasteurización y embalaje",
+        aspectsTags: ["salud", "residuos"],
+        cardStyle: "bg-white border-slate-200 border-t-4 border-t-[#F2A900]",
+        badgeStyle: "bg-[#F2A900] text-[#002B5C]",
+        activities: "Lavado y sanitización de barriles de acero inoxidable, llenado isobárico en botella de vidrio o lata de aluminio, coronado/engargolado, pasteurización, etiquetado y embalaje.",
+        environmentalAspects: "Generación de residuos sólidos de envases y embalajes (vidrio roto, aluminio, cartón, película plástica); consumo de agua en lavado de barriles; ruido de línea embotelladora.",
+        inputs: [
+          "Cerveza madura brillante",
+          "Botellas de vidrio, latas de aluminio y barriles reutilizables",
+          "Etiquetas, corcholatas, cajas de cartón y película stretch",
+          "Agua y sanitizantes sin enjuague (ácido peracético)"
+        ],
+        transformation: "Acondicionamiento hermético del producto terminado para garantizar estabilidad microbiológica, conservación sensorial y trazabilidad fiscal/comercial.",
+        outputs: [
+          "Cerveza envasada lista para distribución comercial",
+          "Merma de vidrio (calcín), aluminio y cartón corrugado reciclable",
+          "Aguas de enjuague de líneas de llenado",
+          "Residuos sólidos de empaque y flejes plásticos"
+        ],
+        criticalLegalPoint: "Etiquetado sanitario y comercial obligatorio (NOM-142-SSA1/SCFI-2014) y registro/pago de IEPS (CPEUM Art. 73 Fracc. XXIX).",
+        federal: [
+          "<strong>NOM-142-SSA1/SCFI-2014:</strong> Bebidas alcohólicas – Especificaciones sanitarias, etiquetado sanitario y comercial (advertencias de salud, contenido alcohólico, lote).",
+          "<strong>Ley del IEPS (Fundamento: CPEUM Art. 73 Fracc. XXIX):</strong> Registro de productores, cálculo de impuesto especial y marbetes/precintos.",
+          "<strong>LGPGIR y Ley General de Economía Circular:</strong> Planes de manejo post-consumo para envases de vidrio, aluminio y cartón."
+        ],
+        estatal: [
+          "<strong>Leyes Hacendarias Estatales (Sonora):</strong> Impuesto Sobre Nómina (ISN) y contribuciones locales industriales.",
+          "<strong>Leyes Estatales de Gestión Integral de Residuos y Economía Circular:</strong> Fomento al reciclaje y retorno de envases."
+        ],
+        municipal: [
+          "<strong>Permisos Municipales de Manejo de Residuos Sólidos Urbanos (RSU):</strong> Disposición adecuada de mermas de empaque (plásticos, flejes, cartón)."
+        ]
+      },
+      {
+        id: 7,
+        name: "7. Distribución y Logística",
+        subtitle: "Almacenamiento en CEDIS y transporte terrestre",
+        aspectsTags: ["aire", "salud"],
+        cardStyle: "bg-white border-slate-200 border-t-4 border-t-[#002B5C]",
+        badgeStyle: "bg-[#002B5C] text-white",
+        activities: "Almacenamiento en cámara fría (CEDIS), consolidación de pedidos, carga en unidades refrigeradas o secas y reparto terrestre hacia distribuidores, restaurantes y bares.",
+        environmentalAspects: "Emisiones de gases de efecto invernadero (CO₂) y contaminantes criterio por transporte de carga; consumo de combustibles fósiles; generación de residuos de mantenimiento vehicular.",
+        inputs: [
+          "Producto terminado paletizado",
+          "Combustible diésel / gasolina para flota de reparto",
+          "Energía eléctrica para cámaras de refrigeración en CEDIS",
+          "Unidades de transporte de carga terrestre"
+        ],
+        transformation: "Traslado físico y conservación de cadena de frío desde la planta productora hasta los puntos de venta y consumo.",
+        outputs: [
+          "Cerveza entregada en punto de venta + recolección inversa de barriles vacíos",
+          "Emisiones vehiculares a la atmósfera",
+          "Neumáticos y aceites usados de mantenimiento (residuos peligrosos/RME)"
+        ],
+        criticalLegalPoint: "Emisión del CFDI con Complemento Carta Porte (SAT) y cumplimiento de horarios municipales de carga y descarga.",
+        federal: [
+          "<strong>Ley de Caminos, Puentes y Autotransporte Federal (SICT):</strong> Permisos de autotransporte de carga.",
+          "<strong>NOM-012-SCT-2-2017:</strong> Peso y dimensiones máximas con los que pueden circular los vehículos de autotransporte.",
+          "<strong>Código Fiscal de la Federación (SAT):</strong> Emisión obligatoria de CFDI con Complemento Carta Porte."
+        ],
+        estatal: [
+          "<strong>Leyes Estatales de Tránsito y Transporte (Sonora):</strong> Licencias de conducir estatales, placas de carga local, verificación vehicular y circulación en vías estatales."
+        ],
+        municipal: [
+          "<strong>Reglamentos Municipales de Tránsito y Vialidad (Hermosillo):</strong> Horarios, rutas y zonas autorizadas para maniobras de carga y descarga en centros urbanos."
+        ]
+      },
+      {
+        id: 8,
+        name: "8. Venta Final y Consumo en Bar",
+        subtitle: "Comercialización en envase abierto (Bar / Taproom / Restaurante)",
+        aspectsTags: ["suelo", "aire", "residuos", "salud"],
+        cardStyle: "bg-white border-slate-200 border-t-4 border-t-[#F2A900]",
+        badgeStyle: "bg-[#F2A900] text-[#002B5C]",
+        activities: "Almacenamiento en cuarto frío del bar, conexión de barriles a líneas de tiro (CO₂/nitrógeno), servicio en vaso al consumidor final, limpieza de líneas y gestión de residuos del local.",
+        environmentalAspects: "Emisión de ruido nocturno (música ambiental y comensales); generación de residuos sólidos urbanos (vidrio, cartón, orgánicos); aguas residuales de sanitarios y cocina.",
+        inputs: [
+          "Cerveza en barril, botella o lata",
+          "Gas CO₂/N₂ grado alimenticio para dispensado de barril",
+          "Agua potable y energía eléctrica (climatización y refrigeración)",
+          "Insumos de limpieza y desinfección"
+        ],
+        transformation: "Servicio y consumo directo en establecimiento mercantil bajo regulación de seguridad pública, salud y ordenamiento urbano.",
+        outputs: [
+          "Consumo final en sitio y retorno de barriles vacíos a fábrica",
+          "Envases de vidrio y aluminio separados para reciclaje",
+          "Aguas residuales sanitarias y de lavado",
+          "Emisiones acústicas perimetrales en horario nocturno"
+        ],
+        criticalLegalPoint: "Licencia de Uso de Suelo Comercial + Anuencia Municipal del Ayuntamiento + Licencia Estatal de Alcoholes (giro bar/cantina).",
+        federal: [
+          "<strong>Ley General de Salud:</strong> Prohibición estricta de venta a menores de edad y combate a bebidas adulteradas.",
+          "<strong>Ley General para el Control del Tabaco:</strong> Regulación de espacios 100% libres de humo de tabaco y emisiones.",
+          "<strong>Ley Federal de Protección al Consumidor (PROFECO):</strong> Exhibición de precios, comprobantes y medidas exactas.",
+          "<strong>NOM-081-SEMARNAT-1994:</strong> Límites máximos permisibles de emisión de ruido."
+        ],
+        estatal: [
+          "<strong>Ley que Regula la Operación y Funcionamiento de Establecimientos destinados a la Fabricación, Envasado, Distribución, Guarda, Transportación, Venta y Consumo de Bebidas con Contenido Alcohólico en el Estado de Sonora:</strong> Expedición de la <strong>Licencia de Alcoholes</strong> (giro de bar/cantina) y horarios estatales de venta."
+        ],
+        municipal: [
+          "<strong>Licencia de Uso de Suelo Comercial y Licencia de Funcionamiento Municipal:</strong> Expedidas por el Ayuntamiento de Hermosillo.",
+          "<strong>Anuencia Municipal:</strong> Opinión favorable del Ayuntamiento (requisito indispensable para tramitar la licencia estatal de alcoholes).",
+          "<strong>Bando de Policía y Gobierno / Reglamentos Municipales:</strong> Límites de decibeles nocturnos, horarios de cierre, cajones de estacionamiento y visto bueno de Protección Civil Municipal."
+        ]
+      }
+    ];
+
+    let currentFlowMode = "detailed";
+
+    // Renderizar tarjetas de las 8 etapas en la Pestaña 1 (Mapa Conceptual)
+    function renderConceptualStages() {
+      const container = document.getElementById("conceptual-stages-grid");
+      container.innerHTML = processStages.map(stage => `
+        <div onclick="openStageModal(${stage.id})" class="stage-pill ${stage.cardStyle} border rounded-xl p-3.5 flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="${stage.badgeStyle} text-xs font-bold px-2.5 py-0.5 rounded-md">
+                ${stage.name}
+              </span>
+              <span class="text-[11px] font-bold text-[#1E5AA8] underline">Ver ficha →</span>
+            </div>
+            <p class="text-xs font-bold text-[#002B5C] mb-1">${stage.subtitle}</p>
+            <p class="text-[11px] text-slate-700 leading-snug mb-2">
+              <strong>Aspecto clave:</strong> ${stage.environmentalAspects.split(";")[0]}.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-200 space-y-1 text-[11px] text-slate-800">
+            <div><span class="font-bold text-[#002B5C]">Fed:</span> ${stripHtml(stage.federal[0]).slice(0, 62)}...</div>
+            <div><span class="font-bold text-[#1E5AA8]">Est:</span> ${stripHtml(stage.estatal[0]).slice(0, 62)}...</div>
+            <div><span class="font-bold text-[#D49000]">Mun:</span> ${stripHtml(stage.municipal[0]).slice(0, 62)}...</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Renderizar Diagrama de Flujo Secuencial en la Pestaña 2
+    function renderFlowDiagram() {
+      const container = document.getElementById("flow-diagram-container");
+
+      if (currentFlowMode === "compact") {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${processStages.map((stage, index) => `
+              <div onclick="openStageModal(${stage.id})" class="stage-pill bg-white border-2 border-[#002B5C] rounded-2xl p-4 flex flex-col justify-between relative shadow-xs">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="w-7 h-7 rounded-full bg-[#002B5C] text-[#F2A900] font-bold text-xs flex items-center justify-center">
+                      ${stage.id}
+                    </span>
+                    <span class="text-[11px] font-bold text-[#1E5AA8]">
+                      ${index < processStages.length - 1 ? "Siguiente etapa ➔" : "Fin de cadena ✓"}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-[#002B5C]">${stage.name.replace(/^\d+\.\s*/, "")}</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">${stage.subtitle}</p>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-slate-200 bg-[#FFF8E6] rounded-lg p-2.5 text-[11px] text-[#002B5C]">
+                  <strong>Control Crítico:</strong> ${stage.criticalLegalPoint}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      // Modo Detallado (Entradas -> Transformación -> Salidas + Control Legal)
+      container.innerHTML = processStages.map((stage, idx) => `
+        <div class="relative border border-slate-200 rounded-2xl p-4 sm:p-5 bg-white hover:border-[#1E5AA8] transition shadow-xs">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pb-3 border-b border-slate-200">
+            <div class="flex items-start sm:items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-[#002B5C] text-[#F2A900] font-bold text-sm flex items-center justify-center shrink-0 border-2 border-[#F2A900]">
+                ${stage.id}
+              </span>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-[#002B5C]">${stage.name} — ${stage.subtitle}</h3>
+                <p class="text-xs text-slate-600 mt-0.5">${stage.activities}</p>
+              </div>
+            </div>
+            <button onclick="openStageModal(${stage.id})" class="self-start lg:self-center px-3.5 py-1.5 rounded-xl bg-[#002B5C] text-white text-xs font-bold hover:bg-[#1E5AA8] transition shrink-0 no-print">
+              Ver 3 niveles legales →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 mt-3.5 text-xs">
+            <!-- Entradas -->
+            <div class="md:col-span-4 bg-[#F4F6F9] border border-slate-200 border-l-4 border-l-[#1E5AA8] rounded-xl p-3">
+              <div class="font-bold text-[#002B5C] mb-1.5">Entradas (Materias Primas y Recursos)</div>
+              <ul class="list-disc pl-4 space-y-1 text-slate-800">
+                ${stage.inputs.map(i => `<li>${i}</li>`).join("")}
+              </ul>
+            </div>
+
+            <!-- Transformación y Punto Crítico -->
+            <div class="md:col-span-4 bg-white border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+              <div>
+                <div class="font-bold text-[#002B5C] mb-1">Transformación / Proceso Unitario</div>
+                <p class="text-slate-700 leading-relaxed">${stage.transformation}</p>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-slate-200 bg-[#FFF8E6] rounded-lg p-2 text-[#002B5C]">
+                <strong>Punto Crítico Legal:</strong> ${stage.criticalLegalPoint}
+              </div>
+            </div>
+
+            <!-- Salidas y Aspectos Ambientales -->
+            <div class="md:col-span-4 bg-[#F4F6F9] border border-slate-200 border-l-4 border-l-[#F2A900] rounded-xl p-3">
+              <div class="font-bold text-[#002B5C] mb-1.5">Salidas (Producto, Subproductos y Emisiones)</div>
+              <ul class="list-disc pl-4 space-y-1 text-slate-800">
+                ${stage.outputs.map(o => `<li>${o}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+
+          ${idx < processStages.length - 1 ? `
+            <div class="flex justify-center mt-3 -mb-7 relative z-10 no-print">
+              <span class="bg-[#F2A900] text-[#002B5C] font-bold text-xs px-3 py-0.5 rounded-full border border-[#002B5C] shadow-xs">
+                ↓ Flujo hacia Etapa ${stage.id + 1}
+              </span>
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    function setFlowMode(mode) {
+      currentFlowMode = mode;
+      const btnDetailed = document.getElementById("btn-flow-detailed");
+      const btnCompact = document.getElementById("btn-flow-compact");
+
+      if (mode === "detailed") {
+        btnDetailed.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white shadow-xs transition";
+        btnCompact.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      } else {
+        btnCompact.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-[#002B5C] text-white shadow-xs transition";
+        btnDetailed.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      }
+      renderFlowDiagram();
+    }
+
+    // Renderizar y filtrar la Matriz Normativa en la Pestaña 3
+    function filterMatrix() {
+      const searchText = document.getElementById("search-input").value.toLowerCase().trim();
+      const stageVal = document.getElementById("stage-filter").value;
+      const aspectVal = document.getElementById("aspect-filter").value;
+      const levelVal = document.getElementById("level-filter").value;
+
+      // Visibilidad dinámica de columnas según filtro de nivel de gobierno
+      const thFed = document.getElementById("th-federal");
+      const thEst = document.getElementById("th-estatal");
+      const thMun = document.getElementById("th-municipal");
+
+      thFed.style.display = (levelVal === "all" || levelVal === "federal") ? "" : "none";
+      thEst.style.display = (levelVal === "all" || levelVal === "estatal") ? "" : "none";
+      thMun.style.display = (levelVal === "all" || levelVal === "municipal") ? "" : "none";
+
+      const filtered = processStages.filter(stage => {
+        const matchStage = (stageVal === "all") || (String(stage.id) === stageVal);
+        const matchAspect = (aspectVal === "all") || stage.aspectsTags.includes(aspectVal);
+
+        const fullText = [
+          stage.name,
+          stage.subtitle,
+          stage.activities,
+          stage.environmentalAspects,
+          ...stage.federal,
+          ...stage.estatal,
+          ...stage.municipal
+        ].join(" ").toLowerCase();
+
+        const matchSearch = !searchText || stripHtml(fullText).includes(searchText);
+        return matchStage && matchAspect && matchSearch;
+      });
+
+      document.getElementById("matrix-counter").textContent = `Mostrando ${filtered.length} de ${processStages.length} etapas`;
+
+      const tbody = document.getElementById("matrix-table-body");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="p-8 text-center text-slate-600">
+              No se encontraron coincidencias para los criterios seleccionados. Intenta con otro término o restablece los filtros.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(stage => `
+        <tr class="hover:bg-slate-50/90 transition">
+          <!-- Columna 1: Etapa -->
+          <td class="p-4 border-r border-slate-200 bg-[#F4F6F9]/60">
+            <div class="font-bold text-[#002B5C] text-sm">${stage.name}</div>
+            <div class="text-xs font-bold text-[#1E5AA8] mt-0.5">${stage.subtitle}</div>
+            <p class="text-xs text-slate-700 mt-2 leading-relaxed">
+              <strong>Actividades:</strong> ${stage.activities}
+            </p>
+            <div class="mt-2.5 pt-2 border-t border-slate-200 text-[11px] text-slate-700">
+              <strong>Aspectos ambientales:</strong> ${stage.environmentalAspects}
+            </div>
+          </td>
+
+          <!-- Columna 2: Federal -->
+          <td class="p-4 border-r border-slate-200" style="display: ${(levelVal === "all" || levelVal === "federal") ? "" : "none"}">
+            <ul class="list-disc pl-4 space-y-2 text-slate-800 leading-relaxed">
+              ${stage.federal.map(item => `<li>${item}</li>`).join("")}
+            </ul>
+          </td>
+
+          <!-- Columna 3: Estatal -->
+          <td class="p-4 border-r border-slate-200" style="display: ${(levelVal === "all" || levelVal === "estatal") ? "" : "none"}">
+            <ul class="list-disc pl-4 space-y-2 text-slate-800 leading-relaxed">
+              ${stage.estatal.map(item => `<li>${item}</li>`).join("")}
+            </ul>
+          </td>
+
+          <!-- Columna 4: Municipal -->
+          <td class="p-4" style="display: ${(levelVal === "all" || levelVal === "municipal") ? "" : "none"}">
+            <ul class="list-disc pl-4 space-y-2 text-slate-800 leading-relaxed">
+              ${stage.municipal.map(item => `<li>${item}</li>`).join("")}
+            </ul>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function resetFilters() {
+      document.getElementById("search-input").value = "";
+      document.getElementById("stage-filter").value = "all";
+      document.getElementById("aspect-filter").value = "all";
+      document.getElementById("level-filter").value = "all";
+      filterMatrix();
+    }
+
+    // Cambio de pestañas de navegación
+    function switchTab(tabId) {
+      const views = ["mapa", "flujo", "matriz", "referencias"];
+      views.forEach(v => {
+        const section = document.getElementById(`view-${v}`);
+        const btn = document.getElementById(`tab-${v}`);
+        if (v === tabId) {
+          section.classList.remove("hidden");
+          btn.className = "tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#F2A900] text-[#002B5C] shadow-xs transition";
+        } else {
+          section.classList.add("hidden");
+          btn.className = "tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition";
+        }
+      });
+    }
+
+    // Abrir Modal con Ficha Técnica Detallada de una Etapa
+    function openStageModal(stageId) {
+      const stage = processStages.find(s => s.id === stageId);
+      if (!stage) return;
+
+      document.getElementById("modal-badge").textContent = `Etapa ${stage.id} de 8 • Ficha Técnica y Cumplimiento Legal`;
+      document.getElementById("modal-title").textContent = `${stage.name}: ${stage.subtitle}`;
+
+      document.getElementById("modal-body").innerHTML = `
+        <div class="bg-[#F4F6F9] border border-slate-200 rounded-xl p-3.5 space-y-2">
+          <p><strong>Descripción operativa:</strong> ${stage.activities}</p>
+          <p><strong>Aspectos e impactos ambientales:</strong> ${stage.environmentalAspects}</p>
+          <div class="bg-[#FFF8E6] border border-[#F2A900] rounded-lg p-2.5 text-[#002B5C]">
+            <strong>Punto Crítico de Control Legal:</strong> ${stage.criticalLegalPoint}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-white border-t-4 border-t-[#002B5C]">
+            <h4 class="font-bold text-[#002B5C] mb-2">Nivel Federal (México)</h4>
+            <ul class="list-disc pl-4 space-y-1.5 text-xs text-slate-800">
+              ${stage.federal.map(f => `<li>${f}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-white border-t-4 border-t-[#1E5AA8]">
+            <h4 class="font-bold text-[#1E5AA8] mb-2">Nivel Estatal (Sonora)</h4>
+            <ul class="list-disc pl-4 space-y-1.5 text-xs text-slate-800">
+              ${stage.estatal.map(e => `<li>${e}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-white border-t-4 border-t-[#F2A900]">
+            <h4 class="font-bold text-[#D49000] mb-2">Nivel Municipal (Hermosillo)</h4>
+            <ul class="list-disc pl-4 space-y-1.5 text-xs text-slate-800">
+              ${stage.municipal.map(m => `<li>${m}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById("detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    // Modal explicativo sobre la articulación de los Artículos 25, 27, 73 y 115 de la CPEUM
+    function openConstitutionalModal() {
+      document.getElementById("modal-badge").textContent = "Fundamento Constitucional • CPEUM";
+      document.getElementById("modal-title").textContent = "Articulación de los Artículos 25, 27, 73 y 115 de la CPEUM en la Industria Cervecera";
+
+      document.getElementById("modal-body").innerHTML = `
+        <p class="leading-relaxed">
+          La regulación jurídica de una cervecería (desde el cultivo agrícola y el uso del suelo industrial hasta la venta final en bar) descansa en un sistema de <strong>facultades concurrentes y exclusivas</strong> diseñado en la Constitución Política de los Estados Unidos Mexicanos:
+        </p>
+
+        <div class="space-y-3">
+          <div class="bg-[#F4F6F9] border-l-4 border-[#002B5C] p-3.5 rounded-r-xl">
+            <h4 class="font-bold text-[#002B5C]">Artículo 25 Constitucional (Desarrollo Nacional Sustentable)</h4>
+            <p class="text-xs mt-1">Establece que el desarrollo nacional debe ser integral y sustentable, sujetando la actividad económica industrial y comercial al cuidado del medio ambiente y al interés público.</p>
+          </div>
+
+          <div class="bg-[#F4F6F9] border-l-4 border-[#1E5AA8] p-3.5 rounded-r-xl">
+            <h4 class="font-bold text-[#1E5AA8]">Artículo 27 Constitucional (Propiedad Originaria de Tierras y Aguas)</h4>
+            <p class="text-xs mt-1">Define el régimen de propiedad de la tierra y de las aguas nacionales (subterráneas y superficiales), permitiendo a la Nación imponer modalidades a la propiedad privada y regular el aprovechamiento de recursos hídricos mediante concesiones.</p>
+          </div>
+
+          <div class="bg-[#FFF8E6] border-l-4 border-[#F2A900] p-3.5 rounded-r-xl">
+            <h4 class="font-bold text-[#002B5C]">Artículo 73 Constitucional (Facultades Legislativas del Congreso de la Unión)</h4>
+            <ul class="list-disc pl-5 text-xs mt-1.5 space-y-1">
+              <li><strong>Fracción XXIX-C (Asentamientos Humanos):</strong> Faculta al Congreso para expedir leyes que establezcan la concurrencia de los tres órdenes de gobierno en materia de ordenamiento territorial y usos de suelo.</li>
+              <li><strong>Fracción XXIX-G (Protección Ambiental):</strong> Base constitucional de la LGEEPA y la LGPGIR, distribuyendo competencias ambientales entre Federación, Estados y Municipios.</li>
+              <li><strong>Fracción X (Industria y Comercio) y Fracción XVI (Salubridad General):</strong> Fundamento de la Ley General de Salud, el control sanitario de bebidas alcohólicas y las Normas Oficiales Mexicanas.</li>
+              <li><strong>Fracción XXIX (Contribuciones Especiales):</strong> Faculta exclusivamente a la Federación para establecer impuestos especiales sobre la producción y consumo de cerveza (Ley del IEPS).</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#F4F6F9] border-l-4 border-[#002B5C] p-3.5 rounded-r-xl">
+            <h4 class="font-bold text-[#002B5C]">Artículo 115 Constitucional (Competencia Municipal)</h4>
+            <p class="text-xs mt-1">Otorga a los Municipios la facultad directa para formular, aprobar y administrar la zonificación y planes de desarrollo urbano municipal, autorizar licencias de uso de suelo y prestar los servicios de agua potable, alcantarillado y limpia.</p>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById("detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === "detail-modal") {
+        closeModal();
+      }
+    }
+
+    // Copiar referencias APA al portapapeles usando método compatible con iFrames
+    function copyApaReferences() {
+      const listEl = document.getElementById("apa-references-list");
+      const paragraphs = Array.from(listEl.querySelectorAll("p.apa-reference"));
+      const plainText = paragraphs.map(p => p.innerText.trim()).join("\n\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = plainText;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        const feedback = document.getElementById("copy-feedback");
+        feedback.classList.remove("hidden");
+        setTimeout(() => feedback.classList.add("hidden"), 4000);
+      } catch (err) {
+        console.error("Error al copiar referencias:", err);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Utilidad para limpiar etiquetas HTML en vistas previas cortas
+    function stripHtml(htmlStr) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = htmlStr;
+      return tmp.textContent || tmp.innerText || "";
+    }
+
+    // Inicialización al cargar la ventana
+    window.onload = function () {
+      renderConceptualStages();
+      renderFlowDiagram();
+      filterMatrix();
+    };
+  </script>
+</body>
+</html>
